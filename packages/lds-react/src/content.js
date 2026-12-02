@@ -166,22 +166,24 @@ export function Nav({
 
 export function Row({
   lead, title, subtitle, trail, chevron, selected, iconHref,
-  compact, roomy, as: Anchor = 'a', className = '', ...rest
+  compact, roomy, phrasing, as: Anchor = 'a', className = '', ...rest
 }) {
   const cls = cx('lds-row', compact && 'lds-row--compact', roomy && 'lds-row--roomy',
     (rest.href || rest.onClick) && 'lds-row--interactive', className);
-  const Tag = rest.href ? Anchor : 'div';
+  // phrasing: every part a <span>, valid inside a <summary>, <button> or <label>.
+  const Part = phrasing ? 'span' : 'div';
+  const Tag = rest.href ? Anchor : Part;
   const mark = chevron === true ? <SpriteIcon name="chevron-right" href={iconHref} /> : chevron;
   return (
     <Tag className={cls} aria-selected={selected !== undefined ? String(!!selected) : undefined} {...rest}>
-      {lead ? <div className="lds-row__lead">{lead}</div> : null}
-      <div className="lds-row__content">
-        <div className="lds-row__title">{title}</div>
-        {subtitle ? <div className="lds-row__subtitle">{subtitle}</div> : null}
-      </div>
-      {trail ? <div className="lds-row__trail">{trail}</div> : null}
-      {selected ? <div className="lds-row__check"><SpriteIcon name="check" href={iconHref} /></div> : null}
-      {mark ? <div className="lds-row__chevron">{mark}</div> : null}
+      {lead ? <Part className="lds-row__lead">{lead}</Part> : null}
+      <Part className="lds-row__content">
+        <Part className="lds-row__title">{title}</Part>
+        {subtitle ? <Part className="lds-row__subtitle">{subtitle}</Part> : null}
+      </Part>
+      {trail ? <Part className="lds-row__trail">{trail}</Part> : null}
+      {selected ? <Part className="lds-row__check"><SpriteIcon name="check" href={iconHref} /></Part> : null}
+      {mark ? <Part className="lds-row__chevron">{mark}</Part> : null}
     </Tag>
   );
 }

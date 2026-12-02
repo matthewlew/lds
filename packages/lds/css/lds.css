@@ -2711,11 +2711,11 @@ a.lds-row:focus-visible,
    off the row — the same trap already documented on .lds-banner. */
 .lds-row__content{flex:1 1 auto;min-width:0;}
 .lds-row__title{
-  font-size:var(--text-control);font-weight:var(--weight-regular);color:var(--text);
+  display:block;font-size:var(--text-control);font-weight:var(--weight-regular);color:var(--text);
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 }
 .lds-row__subtitle{
-  font-size:var(--text-control-sm);color:var(--text-subdued);
+  display:block;font-size:var(--text-control-sm);color:var(--text-subdued);
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 }
 /* Row text is regular throughout. Medium on a first line is the obvious way to

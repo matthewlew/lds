@@ -181,6 +181,19 @@ window.__hydrated = new Promise((resolve) => {
     check(swapPlaced.open === 'true' && Math.abs(swapPlaced.gap - 6) < 1,
       `Tooltip: after the trigger swap the bubble is not above it — ${JSON.stringify(swapPlaced)}`);
 
+    // A phrasing row (spans, inside a <summary>) lays out exactly as the div row does.
+    const rowBoxes = await tab.evaluate(() => Object.fromEntries(['row-div', 'row-span'].map((id) => {
+      const root = document.getElementById(id);
+      const at = root.getBoundingClientRect();
+      const box = (sel) => {
+        const r = root.querySelector(sel).getBoundingClientRect();
+        return [r.left - at.left, r.top - at.top, r.width, r.height].map(Math.round).join(',');
+      };
+      return [id, ['.lds-row__lead', '.lds-row__title', '.lds-row__subtitle', '.lds-row__chevron'].map(box).concat(Math.round(at.height))];
+    })));
+    check(JSON.stringify(rowBoxes['row-div']) === JSON.stringify(rowBoxes['row-span']),
+      `Row: phrasing lays out differently from the div row — ${JSON.stringify(rowBoxes)}`);
+
     for (const e of errors) fails.push(`console: ${e.slice(0, 300)}`);
   } finally {
     await browser.close();

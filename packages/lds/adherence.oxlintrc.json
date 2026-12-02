@@ -129,8 +129,8 @@
         "message": "radio() doesn't accept that prop. Declared props: label, name, checked, disabled, readOnly."
       },
       {
-        "selector": "CallExpression[callee.name='row'] > ObjectExpression > Property > Identifier[name!=/^(?:lead|title|subtitle|trail|chevron|selected|iconHref|compact|roomy|href|className|style|children|id)$/]",
-        "message": "row() doesn't accept that prop. Declared props: lead, title, subtitle, trail, chevron, selected, iconHref, compact, roomy, href."
+        "selector": "CallExpression[callee.name='row'] > ObjectExpression > Property > Identifier[name!=/^(?:lead|title|subtitle|trail|chevron|selected|iconHref|compact|roomy|phrasing|href|className|style|children|id)$/]",
+        "message": "row() doesn't accept that prop. Declared props: lead, title, subtitle, trail, chevron, selected, iconHref, compact, roomy, phrasing, href."
       },
       {
         "selector": "CallExpression[callee.name='select'] > ObjectExpression > Property > Identifier[name!=/^(?:label|help|error|required|options|className|style|children|id)$/]",
