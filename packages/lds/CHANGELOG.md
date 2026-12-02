@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.3.0](https://github.com/matthewlew/lds/compare/lds-v1.2.0...lds-v1.3.0) (2026-12-02)
+
+
+### Features
+
+* **lds:** a summary holding a row drops its marker; consecutive disclosures keep the divider ([b7274f9](https://github.com/matthewlew/lds/commit/b7274f94e9158b215d7ec69f14851ee22d8616c5))
+* **lds:** Row's phrasing option renders every part as a span, valid inside a summary ([29ad909](https://github.com/matthewlew/lds/commit/29ad909603776ec5c12986627bf4f41914d73c48))
+* **lds:** Row's phrasing option renders every part as a span, valid inside a summary ([a6ea3e4](https://github.com/matthewlew/lds/commit/a6ea3e43379c0b8563b438a23f5d1bb6ab33c50e))
+
 ## [1.2.0](https://github.com/matthewlew/lds/compare/lds-v1.1.1...lds-v1.2.0) (2026-10-22)
 
 
