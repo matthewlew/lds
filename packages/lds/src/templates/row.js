@@ -4,11 +4,12 @@ import { spriteSvg } from './sprite.js';
 
 export function row({
   lead, title, subtitle, trail, chevron, selected, iconHref,
-  compact, roomy, className = '', ...rest
+  compact, roomy, phrasing, className = '', ...rest
 } = {}) {
   const cls = cx('lds-row', compact && 'lds-row--compact', roomy && 'lds-row--roomy',
     (rest.href || rest.onClick) && 'lds-row--interactive', className);
-  const tag = rest.href ? 'a' : 'div';
+  const part = phrasing ? 'span' : 'div';
+  const tag = rest.href ? 'a' : part;
   // chevron={true} draws Open Icons' chevron-right; markup is used as given.
   const mark = chevron === true ? spriteSvg('chevron-right', iconHref) : slot(chevron);
   return `<${tag}${attrs({
@@ -16,12 +17,12 @@ export function row({
     'aria-selected': selected !== undefined ? String(!!selected) : undefined,
     ...rest,
   })}>`
-    + (lead ? `<div class="lds-row__lead">${slot(lead)}</div>` : '')
-    + `<div class="lds-row__content"><div class="lds-row__title">${slot(title)}</div>`
-    + (subtitle ? `<div class="lds-row__subtitle">${slot(subtitle)}</div>` : '')
-    + `</div>`
-    + (trail ? `<div class="lds-row__trail">${slot(trail)}</div>` : '')
-    + (selected ? `<div class="lds-row__check">${spriteSvg('check', iconHref)}</div>` : '')
-    + (mark ? `<div class="lds-row__chevron">${mark}</div>` : '')
+    + (lead ? `<${part} class="lds-row__lead">${slot(lead)}</${part}>` : '')
+    + `<${part} class="lds-row__content"><${part} class="lds-row__title">${slot(title)}</${part}>`
+    + (subtitle ? `<${part} class="lds-row__subtitle">${slot(subtitle)}</${part}>` : '')
+    + `</${part}>`
+    + (trail ? `<${part} class="lds-row__trail">${slot(trail)}</${part}>` : '')
+    + (selected ? `<${part} class="lds-row__check">${spriteSvg('check', iconHref)}</${part}>` : '')
+    + (mark ? `<${part} class="lds-row__chevron">${mark}</${part}>` : '')
     + `</${tag}>`;
 }

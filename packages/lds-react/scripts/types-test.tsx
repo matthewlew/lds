@@ -38,6 +38,7 @@ export function Page() {
       <Modal title="Confirm" onClose={() => {}} onBack={() => {}} actions={<Button>OK</Button>} size="sm">Body</Modal>
       <Nav variant="bar" title="Settings" onBack={() => {}} sticky />
       <Row href="/c/1" as={RouterLink} title="Visa" subtitle="•••• 4242" chevron trail={<Tag>Due</Tag>} />
+      <details><summary><Row phrasing title="Visa" subtitle="•••• 4242" chevron /></summary></details>
       <Skeleton variant="title" last style={{ width: 120 }} />
       <Table aria-label="Fees" columns={[{ key: 'a', label: <abbr>A</abbr>, className: 'num' }]} rows={[{ a: <Tag>1</Tag> }]} />
       <Table aria-label="Cards"><tbody><tr><th scope="row">Visa</th></tr></tbody></Table>

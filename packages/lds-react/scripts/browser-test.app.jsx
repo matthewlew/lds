@@ -1,9 +1,9 @@
 // The page browser-test.mjs renders on the server and hydrates in Chromium:
 // the stateful components, handlers on stateless ones used from a client
-// component, and a tooltip inside a clipping panel.
+// component, a tooltip inside a clipping panel, and a phrasing row in a <summary>.
 import { useState } from 'react';
 import {
-  Banner, Button, Chip, CodeField, IconButton, SegmentedControl, Table, Textarea, TextField,
+  Banner, Button, Chip, CodeField, IconButton, Row, SegmentedControl, Table, Tag, Textarea, TextField,
   ToastProvider, Tooltip, useToast,
 } from '../src/index.js';
 import { IconSprite } from '../src/icon-sprite.js';
@@ -61,6 +61,19 @@ export function App() {
             ? <Button key="save" id="swap-save" iconOnly iconStart="check" aria-label="Done" />
             : <Button key="edit" id="swap-edit" iconOnly iconStart="edit" aria-label="Edit" />}
         </Tooltip>
+      </div>
+
+      <div id="rows" style={{ width: 320 }}>
+        <Row id="row-div" lead={<Tag>3</Tag>} title="Visa" subtitle="Due Oct 30" chevron />
+        <Row id="row-div-2" title="Amex" subtitle="Due Nov 2" chevron />
+        <details id="row-details">
+          <summary><Row id="row-span" phrasing lead={<Tag>3</Tag>} title="Visa" subtitle="Due Oct 30" chevron /></summary>
+          Statement
+        </details>
+        <details>
+          <summary><Row id="row-span-2" phrasing title="Amex" subtitle="Due Nov 2" chevron /></summary>
+          Statement
+        </details>
       </div>
 
       <Table aria-label="Cards">

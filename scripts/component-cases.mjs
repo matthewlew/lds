@@ -99,6 +99,8 @@ export const CASES = [
   ['Row', 'full', { title: 'T', subtitle: 'S', lead: 'L', trail: 'R', chevron: true }],
   ['Row', 'compact selected', { title: 'T', compact: true, selected: true }],
   ['Row', 'roomy link', { title: 'T', roomy: true, href: '/x' }],
+  ['Row', 'phrasing', { title: 'T', subtitle: 'S', lead: 'L', trail: 'R', chevron: true, selected: true, phrasing: true }],
+  ['Row', 'phrasing link', { title: 'T', subtitle: 'S', href: '/x', phrasing: true }],
 
   ['Select', 'options', { label: 'L', id: 's1', options: ['a', 'b'], help: 'h' }],
   ['Select', 'optgroups', { options: [{ label: 'G', options: ['x', { value: 'y', label: 'Y' }] }] }],
