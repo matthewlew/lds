@@ -2744,6 +2744,15 @@ a.lds-row:focus-visible,
   color:var(--text-accent);
 }
 .lds-row__check .lds-icon{width:var(--icon-size);height:var(--icon-size);color:currentColor;}
+/* A phrasing row as a disclosure's face. The row's chevron is the affordance, so
+   the summary drops the browser's marker, which would otherwise take a line of its
+   own above the row. Rows in consecutive disclosures keep the divider that
+   adjacent rows get. */
+summary:has(> .lds-row){display:block;list-style:none;cursor:pointer;}
+summary:has(> .lds-row)::-webkit-details-marker{display:none;}
+details:has(> summary > .lds-row) + details:has(> summary > .lds-row) > summary > .lds-row{
+  border-top:1px solid var(--border-subdued);
+}
 /* ---- Thumbnails ----
    RATIO, not a width and a height. A list thumb is sized by the row it sits in:
    the height comes from the control scale so it never sets the row's height, and

@@ -65,8 +65,13 @@ export function App() {
 
       <div id="rows" style={{ width: 320 }}>
         <Row id="row-div" lead={<Tag>3</Tag>} title="Visa" subtitle="Due Oct 30" chevron />
+        <Row id="row-div-2" title="Amex" subtitle="Due Nov 2" chevron />
         <details id="row-details">
           <summary><Row id="row-span" phrasing lead={<Tag>3</Tag>} title="Visa" subtitle="Due Oct 30" chevron /></summary>
+          Statement
+        </details>
+        <details>
+          <summary><Row id="row-span-2" phrasing title="Amex" subtitle="Due Nov 2" chevron /></summary>
           Statement
         </details>
       </div>

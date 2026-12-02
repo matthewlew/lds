@@ -170,7 +170,6 @@ export function Row({
 }) {
   const cls = cx('lds-row', compact && 'lds-row--compact', roomy && 'lds-row--roomy',
     (rest.href || rest.onClick) && 'lds-row--interactive', className);
-  // phrasing: every part a <span>, valid inside a <summary>, <button> or <label>.
   const Part = phrasing ? 'span' : 'div';
   const Tag = rest.href ? Anchor : Part;
   const mark = chevron === true ? <SpriteIcon name="chevron-right" href={iconHref} /> : chevron;

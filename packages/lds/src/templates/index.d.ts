@@ -293,7 +293,12 @@ export interface RowProps extends HtmlProps {
   iconHref?: string;
   compact?: boolean;
   roomy?: boolean;
-  /** Every part a `<span>`, so the row can sit where only phrasing content is allowed: a `<summary>`, `<button>` or `<label>`. Lays out the same. */
+  /**
+   * Every part a `<span>`, so the row can sit where only phrasing content is
+   * allowed: a `<summary>`, `<button>` or `<label>`. Lays out the same. In a
+   * `<summary>` the browser's marker is dropped and the chevron is the affordance.
+   * With `href` the root is still an `<a>`, which none of those may contain.
+   */
   phrasing?: boolean;
   /** Present ⇒ renders as an anchor. */
   href?: string;

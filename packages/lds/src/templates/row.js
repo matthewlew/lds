@@ -8,9 +8,6 @@ export function row({
 } = {}) {
   const cls = cx('lds-row', compact && 'lds-row--compact', roomy && 'lds-row--roomy',
     (rest.href || rest.onClick) && 'lds-row--interactive', className);
-  // phrasing: every part is a <span> (the root too, unless it is a link), so the
-  // row is valid where only phrasing content is: a <summary>, <button> or <label>.
-  // .lds-row__title and __subtitle are display:block, so it lays out the same.
   const part = phrasing ? 'span' : 'div';
   const tag = rest.href ? 'a' : part;
   // chevron={true} draws Open Icons' chevron-right; markup is used as given.

@@ -112,7 +112,7 @@ components, with no markup of their own. **`IconButton`** is the pattern:
 | Button | `href` renders an anchor with the same paint, keeping the link role. `as={RouterLink}` renders your router's link instead. Inside `<ButtonGroup>` for a set; inside `<Tooltip>` (or as `<IconButton>`) when icon-only |
 | ButtonGroup | Buttons as children; `detail` and `detailNote` make it a conversion bar |
 | Link | `as={RouterLink}`; `variant="standalone"` with `iconEnd` (a name, a node, or `null`) |
-| Row | `href` and `as={RouterLink}` for a whole-row link; any node in `lead`, `trail`, `subtitle`; `phrasing` renders every part as a `<span>`, for a row inside a `<summary>`, `<button>` or `<label>` |
+| Row | `href` and `as={RouterLink}` for a whole-row link; any node in `lead`, `trail`, `subtitle`; `phrasing` renders every part as a `<span>`, for a row inside a `<summary>`, `<button>` or `<label>` (a `<summary>` holding a row drops the browser's marker, and rows in consecutive `<details>` keep their divider) |
 | Table | `columns` + `rows` (nodes in any cell), or compose `<thead>`/`<tbody>` yourself for a `<th scope="row">`, attributes or a key on a row, a struck-through row |
 | Banner, Toast, Card, EmptyState, Modal, Nav | Buttons in `actions`, any node in the text slots |
 | Tag, Chip, Inline | `<Icon>` in `icon` |

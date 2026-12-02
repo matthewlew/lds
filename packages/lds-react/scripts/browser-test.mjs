@@ -181,7 +181,8 @@ window.__hydrated = new Promise((resolve) => {
     check(swapPlaced.open === 'true' && Math.abs(swapPlaced.gap - 6) < 1,
       `Tooltip: after the trigger swap the bubble is not above it — ${JSON.stringify(swapPlaced)}`);
 
-    // A phrasing row (spans, inside a <summary>) lays out exactly as the div row does.
+    // A phrasing row in a <summary> lays out exactly as the div row does: the same
+    // parts, no marker line around it, and the divider between consecutive rows.
     const rowBoxes = await tab.evaluate(() => Object.fromEntries(['row-div', 'row-span'].map((id) => {
       const root = document.getElementById(id);
       const at = root.getBoundingClientRect();
@@ -193,6 +194,14 @@ window.__hydrated = new Promise((resolve) => {
     })));
     check(JSON.stringify(rowBoxes['row-div']) === JSON.stringify(rowBoxes['row-span']),
       `Row: phrasing lays out differently from the div row — ${JSON.stringify(rowBoxes)}`);
+    const summaryFit = await tab.evaluate(() => {
+      const s = document.querySelector('#row-details > summary').getBoundingClientRect();
+      const r = document.getElementById('row-span').getBoundingClientRect();
+      const border = (id) => getComputedStyle(document.getElementById(id)).borderTopWidth;
+      return { top: Math.round(r.top - s.top), height: Math.round(s.height - r.height), divider: [border('row-div-2'), border('row-span-2')] };
+    });
+    check(summaryFit.top === 0 && summaryFit.height === 0 && summaryFit.divider[0] === summaryFit.divider[1] && summaryFit.divider[0] !== '0px',
+      `Row: the <summary> around a phrasing row adds space or drops the divider — ${JSON.stringify(summaryFit)}`);
 
     for (const e of errors) fails.push(`console: ${e.slice(0, 300)}`);
   } finally {
